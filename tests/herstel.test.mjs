@@ -63,7 +63,7 @@ const stap = (step, state = {}) => {
 // 5a. Tekst: vergoeding van het forfait is verplicht voor een contrat responsable
 {
   const r = Z.zkRunScenario("hernia", { ...basis, mutuelle: 1 }).steps[2];
-  if (r.notes.some((n) => /hangt van uw contract af/.test(n))) fouten.push("5a: de tekst 'hangt van uw contract af' staat er nog.");
+  if (r.notes.some((n) => /hangt van (uw|je) contract af/.test(n))) fouten.push("5a: de tekst 'hangt van uw contract af' staat er nog.");
   else if (!r.notes.some((n) => /contrat responsable moet het forfait van 32 euro vergoeden \(art\. R871-2 1°/.test(n))) fouten.push("5a: de verplichte vergoeding (R871-2 1°) staat niet bij het forfait.");
   else console.log("ok   5a: tekst forfait verplicht vergoed");
 }

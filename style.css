@@ -46,10 +46,10 @@ body {
 
 .zk-dash-block { display: flex; flex-direction: column; gap: 4px; min-width: 200px; }
 .zk-dash-block label { font-size: 12px; font-weight: 600; text-transform: uppercase; color: #666; display: flex; align-items: center; }
-.zk-dash-block select { padding: 8px; border: 1px solid var(--border); border-radius: 6px; }
+.zk-dash-block select { font-size: 14px; padding: 8px; border: 1px solid var(--border); border-radius: 6px; }
 
-.zk-opt-row { display: flex; gap: 15px; font-size: 13px; align-items: center; }
-.zk-opt-row label { text-transform: none; color: var(--text); cursor: pointer; }
+.zk-opt-row { display: flex; gap: 15px; font-size: 14px; align-items: center; }
+.zk-opt-row label { font-size: 14px; text-transform: none; color: var(--text); cursor: pointer; }
 .zk-opt-row input { accent-color: var(--brand); transform: scale(1.1); margin-right: 6px; }
 
 /* TOTAL BOX */
@@ -62,9 +62,9 @@ body {
     text-align: right;
     min-width: 180px;
 }
-.zk-total-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--brand); }
+.zk-total-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--brand); }
 .zk-total-value { font-size: 24px; font-weight: 700; color: var(--brand); }
-.zk-total-note { font-size: 10px; color: var(--brand-dark); }
+.zk-total-note { font-size: 14px; color: var(--brand-dark); }
 
 /* SCENARIO SELECTOR */
 #zk-scenario-panel { max-width: 800px; margin: 30px auto; padding: 0 20px; text-align: center; }
@@ -115,11 +115,11 @@ body {
 .zk-step.open .zk-step-header { background: var(--brand-light); }
 
 .zk-row { display: flex; justify-content: space-between; margin-bottom: 6px; }
-.zk-subtext { color: #666; font-size: 13px; }
+.zk-subtext { color: #666; font-size: 14px; }
 .zk-warning {
     display: flex; align-items: center; gap: 8px;
     background: #fee2e2; color: #991b1b;
-    padding: 10px; border-radius: 6px; margin-top: 10px; font-size: 13px;
+    padding: 10px; border-radius: 6px; margin-top: 10px; font-size: 14px;
 }
 
 /* TOOLTIP STYLING */
@@ -147,7 +147,7 @@ body {
     color: white;
     padding: 10px 14px;
     border-radius: 6px;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 400;
     width: 200px;
     z-index: 9999; /* Moet boven alles liggen */
@@ -173,7 +173,7 @@ body {
 }
 
 /* FOOTER */
-#zk-footer { text-align: center; font-size: 12px; color: #999; padding: 40px 0; }
+#zk-footer { text-align: center; font-size: 14px; color: #999; padding: 40px 0; }
 .icon-img { width: 20px; height: 20px; vertical-align: middle; }
 
 /* PEIL-LABEL: voorbehoud, stempel en voettekstalinea. Alleen zichtbaar als PEIL_LABEL_AAN in scenarioEngine.js true is. */
@@ -184,14 +184,14 @@ body {
 .peil-stempel { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 4px 12px 4px 4px; border: 1px solid #eadede; border-radius: 999px; background: #fff; color: #800000; text-decoration: none; transition: border-color .15s, background .15s; }
 .peil-stempel svg { flex: none; width: 36px; height: 36px; display: block; opacity: .85; filter: drop-shadow(0 1px 0 rgba(255,255,255,.9)) drop-shadow(0 -1px 0 rgba(128,0,0,.12)); }
 .peil-stempel__tk { display: flex; flex-direction: column; line-height: 1.25; }
-.peil-stempel__t1 { font-size: 13px; font-weight: 700; color: #7a1f1f; }
+.peil-stempel__t1 { font-size: 14px; font-weight: 700; color: #7a1f1f; }
 .peil-stempel__t2 { font-size: 12px; color: #6a5d58; }
 .peil-stempel:hover { border-color: #cfa9a9; background: #fcf7f7; }
 .peil-pijl { display: inline-block; margin-left: .25em; font-size: 12px; line-height: 1; color: inherit; transition: transform .15s; }
 @media (prefers-reduced-motion: no-preference) { .peil-stempel:hover .peil-pijl { transform: translate(2px, -2px); } }
 .peil-stempel:hover .peil-stempel__t1 { text-decoration: underline; text-underline-offset: 2px; }
 .peil-merk { flex: none; display: inline-block; width: 18px; height: 18px; border-radius: 50%; background: #800000; color: #fff; font: 700 12px/18px system-ui, sans-serif; text-align: center; text-decoration: none; }
-.peil-alinea { position: relative; margin: 14px auto 0; padding: 0 20px 0 46px; max-width: 72ch; font-size: 13px; line-height: 1.6em; color: #666; text-align: left; }
+.peil-alinea { position: relative; margin: 14px auto 0; padding: 0 20px 0 46px; max-width: 72ch; font-size: 14px; line-height: 1.6em; color: #666; text-align: left; }
 .peil-alinea[hidden] { display: none; }
 .peil-alinea .peil-merk { position: absolute; left: 20px; top: 3px; }
 .peil-alinea strong { color: var(--text); }
@@ -211,8 +211,8 @@ body {
 
 /* Mutuelle: uitleg en OPTAM */
 .zk-tooltip-wrapper.zk-tip-wide:hover::after { width: 280px; text-align: left; }
-.zk-hint { font-size: 12px; color: #666; line-height: 1.4; max-width: 260px; }
-.zk-uitleg { font-size: 13px; color: #444; max-width: 280px; }
+.zk-hint { font-size: 14px; color: #666; line-height: 1.4; max-width: 260px; }
+.zk-uitleg { font-size: 14px; color: #444; max-width: 280px; }
 .zk-uitleg summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--brand); font-weight: 600; }
 .zk-uitleg p { margin: 0 0 8px; line-height: 1.45; }
 .zk-uitleg a { color: var(--brand); }

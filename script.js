@@ -11,13 +11,13 @@ import { zkRunScenario, voorbehoudHtml, peilRegelHtml, peilVoetHtml, PEIL_LABEL_
 const LEXICON_DB = {
     "BRSS": "Basis de Remboursement: Het wettelijk basistarief. De Sécu vergoedt een % van dit bedrag.",
     "Secteur 1": "Arts houdt zich strikt aan de overheidstarieven. Geen supplementen.",
-    "Secteur 2": "Arts mag zelf tarieven bepalen. U betaalt het supplement zelf.",
+    "Secteur 2": "Arts mag zelf tarieven bepalen. Je betaalt het supplement zelf.",
     "OPTAM": "Arts met gematigde tarieven. Betere vergoeding dan 'puur' Secteur 2.",
     "ALD": "Affection Longue Durée: Chronische ziekte. 100% vergoeding van de basis, alleen voor zorg die bij de aandoening hoort (het protocole de soins).",
     "Franchise": "Eigen risico per handeling (bijv. €2). Wordt nooit vergoed.",
     "Vignette": "Kleurcode op medicijnen die vergoeding bepaalt (65%, 30%, 15%).",
     "Forfait Journalier": ZK_FORFAIT_UITLEG,
-    "Parcours de soins": "Zorgtraject. Altijd eerst naar uw vaste huisarts (médecin traitant) voor verwijzing. Zonder aangemelde médecin traitant vergoedt de Sécu 30 procent in plaats van 70 procent van het tarief. Uitzonderingen, zoals onder de 16 jaar, spoed en buiten uw eigen woonplaats, rekent de tool niet door.",
+    "Parcours de soins": "Zorgtraject. Altijd eerst naar je vaste huisarts (médecin traitant) voor verwijzing. Zonder aangemelde médecin traitant vergoedt de Sécu 30 procent in plaats van 70 procent van het tarief. Uitzonderingen, zoals onder de 16 jaar, spoed en buiten je eigen woonplaats, rekent de tool niet door.",
     "Dépassements": "Ereloonsupplementen bovenop het basistarief.",
     "Auxiliaire médical": "Paramedici zoals fysiotherapeuten.",
     "SSR": "Revalidatiekliniek (Soins de Suite et de Réadaptation).",
@@ -165,17 +165,17 @@ function renderOutput(result) {
     // --- INTRO CARD (Aangepast met Label) ---
     let html = `
         <div class="zk-intro-card">
-            <div style="background:#f3f4f6; padding:10px 15px; border-radius:6px; font-size:13px; color:#333; margin-bottom:15px; border-left:4px solid #999;">
+            <div style="background:#f3f4f6; padding:10px 15px; border-radius:6px; font-size:14px; color:#333; margin-bottom:15px; border-left:4px solid #999;">
                 <strong style="display:block; margin-bottom:4px; color:#000;">Nauwkeurigheid kostenraming:</strong>
                 ${s.accuracy_text}
             </div>
 
             <h3>${s.label}</h3>
             <p>${s.description}</p>
-            ${result.aldZonderEffect ? `<p class="zk-subtext">U heeft ALD aangevinkt, maar in dit scenario hoort geen zorg bij een ALD-aandoening. Voor deze zorg gelden de gewone regels.</p>` : ""}
+            ${result.aldZonderEffect ? `<p class="zk-subtext">Je hebt ALD aangevinkt, maar in dit scenario hoort geen zorg bij een ALD-aandoening. Voor deze zorg gelden de gewone regels.</p>` : ""}
             
             <div style="display:flex; justify-content:space-between; color:var(--brand); font-weight:bold; font-size:18px; margin-top:15px; border-top:1px solid #eee; padding-top:15px;">
-                <span>Uw geschatte bijdrage, met uw mutuelle:</span>
+                <span>Jouw geschatte bijdrage, met je mutuelle:</span>
                 <span>${formatMoney(result.totals.user)}</span>
             </div>
             <div style="display:flex; justify-content:space-between; color:#444; font-size:15px; margin-top:6px;">
@@ -254,3 +254,23 @@ function formatMoney(amount) {
 }
 
 initApp();
+
+// Hoogte melden aan de omringende pagina (iframe op infofrankrijk.com). Zonder luisteraar gebeurt er niets.
+(function () {
+    if (typeof window === "undefined" || typeof window.addEventListener !== "function" || !window.parent || window.parent === window) return;
+    let laatste = 0;
+    function melden() {
+        const h = Math.ceil(Math.max(document.documentElement.scrollHeight, document.body ? document.body.scrollHeight : 0));
+        if (h === laatste) return;
+        laatste = h;
+        try { window.parent.postMessage({ type: "if-iframe-height", height: h }, "*"); } catch (e) { /* geen luisteraar */ }
+    }
+    window.addEventListener("load", melden);
+    window.addEventListener("resize", melden);
+    if (typeof ResizeObserver !== "undefined") {
+        const ro = new ResizeObserver(melden);
+        ro.observe(document.documentElement);
+        if (document.body) ro.observe(document.body);
+    }
+    melden();
+})();

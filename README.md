@@ -1,6 +1,6 @@
 # ZorgKompas Frankrijk
 
-Een educatieve simulator die laat zien wat een zorgtraject in Frankrijk ongeveer kost voor de eigen portemonnee: wat de Sécurité sociale (Ameli) vergoedt, wat een mutuelle aanvult en wat u zelf betaalt. Kies een zorgsituatie (griep, rugklachten, hernia, oncologie), stel mutuelle, ALD, huisarts en privé-opties in en lees per stap de verdeling. Bedragen zijn indicatief. Live: https://zorgkompas-frankrijk.vercel.app
+Een educatieve simulator die laat zien wat een zorgtraject in Frankrijk ongeveer kost voor de eigen portemonnee: wat de Sécurité sociale (Ameli) vergoedt, wat een mutuelle aanvult en wat je zelf betaalt. Kies een zorgsituatie (griep, rugklachten, hernia, oncologie), stel mutuelle, ALD, huisarts en privé-opties in en lees per stap de verdeling. Bedragen zijn indicatief. Live: https://zorgkompas-frankrijk.vercel.app
 
 ## Waar staan de bedragen
 
